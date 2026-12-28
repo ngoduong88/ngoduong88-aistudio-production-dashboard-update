@@ -1,0 +1,604 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    background-color: #0e1017;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  code, pre, .font-mono {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   UNIFIED LIGHT-MODERN TYPOGRAPHY & SIZING (Shared across Dark Classic,
+   Light Classic, Light Modern, and all sub-pages for visual harmony)
+   ============================================================================ */
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.008em;
+}
+
+.font-mono,
+code,
+svg text {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+table,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Harmonize cramped micro labels across all templates to Light Modern scale */
+.text-\[8\.5px\],
+.text-\[9px\],
+.text-\[9\.5px\] {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.text-\[10px\],
+.text-\[10\.5px\] {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.text-\[11px\] {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+header nav button,
+header button {
+  white-space: nowrap;
+}
+
+
+/* ============================================================================
+   SIMPLE LIGHT THEME (Scoped strictly to .simple-theme — Celestial Dark intact)
+   ============================================================================ */
+.simple-theme {
+  --simple-accent: #2563eb;
+  --simple-accent-soft: rgba(37, 99, 235, 0.1);
+  --simple-accent-soft-strong: rgba(37, 99, 235, 0.16);
+  --simple-accent-border: rgba(37, 99, 235, 0.34);
+  --simple-accent-glow: rgba(37, 99, 235, 0.25);
+  --simple-text: #0f172a;
+  --simple-text-muted: #475569;
+  --simple-text-subtle: #64748b;
+
+  background-color: #f8fafc !important;
+  color: var(--simple-text);
+  color-scheme: light;
+}
+
+/* Primary Canvas Surfaces */
+.simple-theme.bg-\[\#0e1017\],
+.simple-theme .bg-\[\#0e1017\],
+.simple-theme .bg-\[\#0f1118\],
+.simple-theme .bg-\[\#13151b\],
+.simple-theme .bg-\[\#0b0e14\] {
+  background-color: #f8fafc;
+}
+
+/* Cards, Header, Sidebar & Elevated Panels */
+.simple-theme .bg-\[\#181a24\],
+.simple-theme .bg-\[\#181a22\],
+.simple-theme .bg-\[\#14161f\],
+.simple-theme .bg-\[\#151824\] {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Subtle Inset Panels, Inputs, Pills & Table Headers */
+.simple-theme .bg-\[\#12141c\],
+.simple-theme .bg-\[\#0d1018\],
+.simple-theme .bg-\[\#161926\],
+.simple-theme .bg-\[\#1a1d26\],
+.simple-theme .bg-\[\#1a1f2e\],
+.simple-theme .bg-\[\#1c202e\],
+.simple-theme .bg-\[\#1e2230\],
+.simple-theme .bg-\[\#1f222e\],
+.simple-theme .bg-\[\#20232e\],
+.simple-theme .bg-\[\#242735\],
+.simple-theme .bg-\[\#242838\],
+.simple-theme .bg-\[\#2e3345\] {
+  background-color: #f1f5f9;
+}
+
+.simple-theme .bg-slate-800,
+.simple-theme .bg-slate-800\/80,
+.simple-theme .bg-slate-800\/60,
+.simple-theme .bg-slate-800\/50,
+.simple-theme .bg-slate-800\/40,
+.simple-theme .bg-slate-800\/30,
+.simple-theme .bg-slate-800\/25,
+.simple-theme .bg-slate-700,
+.simple-theme .bg-slate-700\/80,
+.simple-theme .bg-slate-900,
+.simple-theme .bg-slate-950 {
+  background-color: #f1f5f9;
+}
+
+.simple-theme .bg-slate-800\/25,
+.simple-theme .bg-slate-800\/30 {
+  background-color: #f8fafc;
+}
+
+/* Dark Card Gradients -> Crisp Light Panels */
+.simple-theme .from-\[\#181a24\] {
+  --tw-gradient-from: #ffffff;
+}
+.simple-theme .via-\[\#1c1f2e\] {
+  --tw-gradient-via: #f8fafc;
+}
+.simple-theme .to-\[\#181a24\] {
+  --tw-gradient-to: #ffffff;
+}
+.simple-theme .via-slate-900\/20 {
+  --tw-gradient-via: rgba(248, 250, 252, 0.9);
+}
+
+/* NPI Total Yield Gradient Row (readable light tint) */
+.simple-theme .from-amber-500\/15 {
+  --tw-gradient-from: rgba(245, 158, 11, 0.12);
+}
+.simple-theme .to-sky-500\/15 {
+  --tw-gradient-to: rgba(14, 165, 233, 0.12);
+}
+
+/* Borders & Dividers */
+.simple-theme .border-slate-800,
+.simple-theme .border-slate-800\/90,
+.simple-theme .border-slate-800\/80,
+.simple-theme .border-slate-800\/70,
+.simple-theme .border-slate-800\/60,
+.simple-theme .border-slate-800\/50,
+.simple-theme .border-slate-700,
+.simple-theme .border-slate-700\/90,
+.simple-theme .border-slate-700\/80,
+.simple-theme .border-slate-700\/60,
+.simple-theme .border-slate-700\/50,
+.simple-theme .border-\[\#242735\],
+.simple-theme .border-\[\#2e3242\],
+.simple-theme .divide-slate-800 > *,
+.simple-theme .divide-slate-800\/80 > *,
+.simple-theme .divide-slate-800\/70 > *,
+.simple-theme .divide-slate-800\/60 > *,
+.simple-theme .divide-slate-700 > *,
+.simple-theme .divide-slate-700\/60 > * {
+  border-color: #e2e8f0;
+}
+
+.simple-theme .border-slate-500 {
+  border-color: #cbd5e1;
+}
+
+/* Hover Backgrounds */
+.simple-theme .hover\:bg-slate-800:hover,
+.simple-theme .hover\:bg-slate-800\/80:hover,
+.simple-theme .hover\:bg-slate-800\/60:hover,
+.simple-theme .hover\:bg-slate-800\/50:hover,
+.simple-theme .hover\:bg-slate-800\/45:hover,
+.simple-theme .hover\:bg-slate-800\/40:hover,
+.simple-theme .hover\:bg-slate-700:hover,
+.simple-theme .hover\:bg-slate-700\/60:hover,
+.simple-theme .hover\:bg-\[\#1c202e\]:hover,
+.simple-theme .hover\:bg-\[\#1f2433\]:hover,
+.simple-theme .hover\:bg-slate-900:hover {
+  background-color: #e2e8f0;
+}
+
+/* User-Customizable Font / Text Hierarchy */
+.simple-theme .text-white,
+.simple-theme .text-slate-100,
+.simple-theme .text-slate-200,
+.simple-theme .text-slate-300 {
+  color: var(--simple-text);
+}
+
+.simple-theme .text-slate-400 {
+  color: var(--simple-text-muted);
+}
+
+.simple-theme .text-slate-500,
+.simple-theme .text-slate-600 {
+  color: var(--simple-text-subtle);
+}
+
+.simple-theme .hover\:text-white:hover,
+.simple-theme .hover\:text-slate-200:hover {
+  color: var(--simple-text);
+}
+
+.simple-theme .placeholder\:text-slate-500::placeholder,
+.simple-theme .placeholder-slate-500::placeholder {
+  color: #94a3b8;
+}
+
+/* Keep crisp pure white text on solid accent/status/gradient buttons & badges */
+.simple-theme .bg-blue-600,
+.simple-theme .bg-blue-500,
+.simple-theme .bg-emerald-600,
+.simple-theme .bg-emerald-500,
+.simple-theme .bg-rose-600,
+.simple-theme .bg-rose-500,
+.simple-theme .bg-amber-600,
+.simple-theme .bg-indigo-600,
+.simple-theme .bg-purple-600,
+.simple-theme .bg-sky-600,
+.simple-theme .bg-cyan-600,
+.simple-theme .bg-\[\#e11d48\],
+.simple-theme .from-rose-500,
+.simple-theme .from-blue-500,
+.simple-theme .simple-keep-white {
+  color: #ffffff;
+}
+
+.simple-theme .bg-blue-600 .text-white,
+.simple-theme .bg-blue-500 .text-white,
+.simple-theme .bg-emerald-600 .text-white,
+.simple-theme .bg-emerald-500 .text-white,
+.simple-theme .bg-rose-600 .text-white,
+.simple-theme .bg-rose-500 .text-white,
+.simple-theme .bg-amber-600 .text-white,
+.simple-theme .bg-indigo-600 .text-white,
+.simple-theme .bg-purple-600 .text-white,
+.simple-theme .bg-sky-600 .text-white,
+.simple-theme .bg-cyan-600 .text-white,
+.simple-theme .bg-\[\#e11d48\] .text-white,
+.simple-theme .from-rose-500 .text-white,
+.simple-theme .from-blue-500 .text-white,
+.simple-theme .bg-blue-600.text-white,
+.simple-theme .bg-emerald-600.text-white,
+.simple-theme .bg-rose-600.text-white,
+.simple-theme .bg-rose-500.text-white,
+.simple-theme .bg-amber-600.text-white,
+.simple-theme .bg-cyan-600.text-white,
+.simple-theme .bg-\[\#e11d48\].text-white,
+.simple-theme .from-rose-500.text-white,
+.simple-theme .from-blue-500.text-white,
+.simple-theme .simple-keep-white.text-white {
+  color: #ffffff;
+}
+
+/* Tie Primary Header Brand, Nav Underline & Key Accents to --simple-accent */
+.simple-theme .simple-brand-mark {
+  background: var(--simple-accent) !important;
+  box-shadow: 0 4px 12px var(--simple-accent-glow) !important;
+  color: #ffffff !important;
+}
+
+.simple-theme .simple-nav-underline {
+  background-color: var(--simple-accent) !important;
+  box-shadow: none !important;
+}
+
+.simple-theme .bg-\[\#e11d48\] {
+  background-color: var(--simple-accent);
+}
+
+.simple-theme .border-\[\#e11d48\] {
+  border-color: var(--simple-accent);
+}
+
+.simple-theme .text-\[\#e11d48\] {
+  color: var(--simple-accent);
+}
+
+.simple-theme .bg-blue-600 {
+  background-color: var(--simple-accent);
+}
+
+.simple-theme .hover\:bg-blue-500:hover,
+.simple-theme .hover\:bg-blue-700:hover {
+  background-color: var(--simple-accent);
+  filter: brightness(0.92);
+}
+
+.simple-theme .bg-blue-600\/20,
+.simple-theme .bg-blue-600\/25,
+.simple-theme .bg-blue-600\/30,
+.simple-theme .bg-blue-600\/35,
+.simple-theme .bg-blue-500\/15,
+.simple-theme .bg-blue-500\/20,
+.simple-theme .bg-blue-950\/30 {
+  background-color: var(--simple-accent-soft);
+}
+
+.simple-theme .border-blue-500,
+.simple-theme .border-blue-500\/30,
+.simple-theme .border-blue-500\/35,
+.simple-theme .border-blue-500\/40,
+.simple-theme .border-blue-500\/50,
+.simple-theme .border-blue-500\/60,
+.simple-theme .border-blue-500\/70 {
+  border-color: var(--simple-accent-border);
+}
+
+.simple-theme .simple-accent-chip {
+  background-color: var(--simple-accent-soft) !important;
+  border-color: var(--simple-accent-border) !important;
+  color: var(--simple-accent) !important;
+}
+
+/* Crisp Semantic Light-Mode Colors (readable contrast on white cards) */
+.simple-theme .bg-emerald-500\/10,
+.simple-theme .bg-emerald-500\/15,
+.simple-theme .bg-emerald-500\/20,
+.simple-theme .bg-emerald-600\/20,
+.simple-theme .bg-emerald-600\/25,
+.simple-theme .bg-emerald-600\/30,
+.simple-theme .bg-emerald-950\/30 {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+.simple-theme .text-emerald-200,
+.simple-theme .text-emerald-300,
+.simple-theme .text-emerald-400 {
+  color: #047857;
+}
+.simple-theme .border-emerald-500\/30,
+.simple-theme .border-emerald-500\/35,
+.simple-theme .border-emerald-500\/40,
+.simple-theme .border-emerald-500\/50 {
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
+.simple-theme .bg-amber-500\/10,
+.simple-theme .bg-amber-500\/15,
+.simple-theme .bg-amber-500\/20,
+.simple-theme .bg-amber-500\/25,
+.simple-theme .bg-amber-500\/30,
+.simple-theme .bg-amber-950\/30,
+.simple-theme .bg-amber-950\/40,
+.simple-theme .bg-amber-950\/60 {
+  background-color: rgba(245, 158, 11, 0.11);
+}
+.simple-theme .text-amber-200,
+.simple-theme .text-amber-300,
+.simple-theme .text-amber-300\/90,
+.simple-theme .text-amber-400 {
+  color: #b45309;
+}
+.simple-theme .border-amber-500\/30,
+.simple-theme .border-amber-500\/40,
+.simple-theme .border-amber-500\/70 {
+  border-color: rgba(217, 119, 6, 0.42);
+}
+
+.simple-theme .bg-rose-500\/10,
+.simple-theme .bg-rose-500\/15,
+.simple-theme .bg-rose-500\/20,
+.simple-theme .bg-rose-600\/15,
+.simple-theme .bg-rose-600\/20,
+.simple-theme .bg-rose-600\/25,
+.simple-theme .bg-rose-600\/30,
+.simple-theme .bg-rose-950\/40,
+.simple-theme .bg-rose-950\/50,
+.simple-theme .bg-rose-950\/60 {
+  background-color: rgba(244, 63, 94, 0.09);
+}
+.simple-theme .text-rose-200,
+.simple-theme .text-rose-200\/80,
+.simple-theme .text-rose-300,
+.simple-theme .text-rose-400 {
+  color: #be123c;
+}
+.simple-theme .border-rose-500\/30,
+.simple-theme .border-rose-500\/35,
+.simple-theme .border-rose-500\/40,
+.simple-theme .border-rose-500\/45,
+.simple-theme .border-rose-500\/50 {
+  border-color: rgba(225, 29, 72, 0.34);
+}
+
+.simple-theme .bg-sky-500\/10,
+.simple-theme .bg-sky-950\/30,
+.simple-theme .bg-sky-950\/60 {
+  background-color: rgba(14, 165, 233, 0.1);
+}
+.simple-theme .text-sky-200,
+.simple-theme .text-sky-300,
+.simple-theme .text-sky-400 {
+  color: #0369a1;
+}
+.simple-theme .border-sky-400\/50,
+.simple-theme .border-sky-500\/30 {
+  border-color: rgba(2, 132, 199, 0.36);
+}
+
+.simple-theme .text-blue-200,
+.simple-theme .text-blue-300,
+.simple-theme .text-blue-400 {
+  color: var(--simple-accent);
+}
+
+.simple-theme .bg-purple-500\/10,
+.simple-theme .bg-purple-500\/15,
+.simple-theme .bg-purple-600\/20,
+.simple-theme .bg-purple-600\/30,
+.simple-theme .bg-purple-950\/30,
+.simple-theme .bg-purple-950\/60 {
+  background-color: rgba(124, 58, 237, 0.09);
+}
+.simple-theme .text-purple-200,
+.simple-theme .text-purple-300,
+.simple-theme .text-purple-300\/80,
+.simple-theme .text-purple-300\/90,
+.simple-theme .text-purple-400 {
+  color: #6d28d9;
+}
+.simple-theme .border-purple-500\/30,
+.simple-theme .border-purple-500\/40 {
+  border-color: rgba(124, 58, 237, 0.34);
+}
+
+.simple-theme .bg-indigo-500\/10,
+.simple-theme .bg-indigo-500\/15,
+.simple-theme .bg-indigo-500\/20,
+.simple-theme .bg-indigo-600\/20,
+.simple-theme .bg-indigo-600\/30,
+.simple-theme .bg-indigo-950\/70 {
+  background-color: rgba(99, 102, 241, 0.1);
+}
+.simple-theme .text-indigo-200,
+.simple-theme .text-indigo-300,
+.simple-theme .text-indigo-400 {
+  color: #4338ca;
+}
+.simple-theme .border-indigo-400,
+.simple-theme .border-indigo-500\/30,
+.simple-theme .border-indigo-500\/40 {
+  border-color: rgba(79, 70, 229, 0.34);
+}
+
+.simple-theme .bg-cyan-500\/15,
+.simple-theme .bg-cyan-900\/60,
+.simple-theme .bg-cyan-950\/50 {
+  background-color: rgba(6, 182, 212, 0.1);
+}
+.simple-theme .text-cyan-200,
+.simple-theme .text-cyan-300,
+.simple-theme .text-cyan-400 {
+  color: #0e7490;
+}
+.simple-theme .border-cyan-500\/30,
+.simple-theme .border-cyan-500\/40,
+.simple-theme .border-cyan-500\/50 {
+  border-color: rgba(8, 145, 178, 0.34);
+}
+
+.simple-theme .text-fuchsia-300,
+.simple-theme .text-fuchsia-400 {
+  color: #a21caf;
+}
+.simple-theme .text-violet-300 {
+  color: #6d28d9;
+}
+
+/* SVG Chart Text inside Simple Light Mode */
+.simple-theme svg .fill-slate-400 {
+  fill: var(--simple-text-muted);
+}
+.simple-theme svg .fill-white {
+  fill: var(--simple-text);
+}
+.simple-theme svg .fill-sky-200 {
+  fill: var(--simple-text);
+}
+.simple-theme svg .fill-blue-300 {
+  fill: var(--simple-accent);
+}
+.simple-theme svg .fill-emerald-300 {
+  fill: #047857;
+}
+.simple-theme svg .fill-amber-300 {
+  fill: #b45309;
+}
+.simple-theme svg .fill-rose-300 {
+  fill: #be123c;
+}
+
+/* Crisp light shadows for cards & popovers */
+.simple-theme .shadow-xl,
+.simple-theme .shadow-2xl {
+  box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* Clean light scrollbars */
+.simple-theme ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.simple-theme ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.simple-theme ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.simple-theme ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================================
+   DETAILED GRID THEME (Same clean light palette + customizable colors,
+   with unified Plus Jakarta Sans typography & balanced Detailed Grid sizing)
+   ============================================================================ */
+.simple-theme.detailed-grid-theme {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.008em;
+  background-color: #f8fafc !important;
+}
+
+/* Unify monospace badges, numbers, and SVG ticks into crisp Plus Jakarta Sans + tabular-nums */
+.simple-theme.detailed-grid-theme .font-mono,
+.simple-theme.detailed-grid-theme code,
+.simple-theme.detailed-grid-theme svg text {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep crisp uniform tabular alignment across all numeric KPIs and tables */
+.simple-theme.detailed-grid-theme table,
+.simple-theme.detailed-grid-theme .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Harmonize microscopic cramped labels up to clean Detailed Grid legibility
+   (excluding inside @container NPI compact tables so zero-scrollbar fit stays exact) */
+.simple-theme.detailed-grid-theme .text-\[8\.5px\],
+.simple-theme.detailed-grid-theme .text-\[9px\],
+.simple-theme.detailed-grid-theme .text-\[9\.5px\] {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.simple-theme.detailed-grid-theme .text-\[10px\],
+.simple-theme.detailed-grid-theme .text-\[10\.5px\] {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.simple-theme.detailed-grid-theme .text-\[11px\] {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Crisp Detailed Grid card rhythm & subtle elevation */
+.simple-theme.detailed-grid-theme .bg-\[\#181a24\] {
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.045);
+}
+
+.simple-theme.detailed-grid-theme h1,
+.simple-theme.detailed-grid-theme h2,
+.simple-theme.detailed-grid-theme h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Preserve clean NPI compact table proportions (font-family unified, sizing left to @container) */
+.simple-theme.detailed-grid-theme .\@container table th,
+.simple-theme.detailed-grid-theme .\@container table td {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prevent nav / button text from wrapping uncomfortably after slightly larger harmonious sizing */
+.simple-theme.detailed-grid-theme header nav button,
+.simple-theme.detailed-grid-theme header button {
+  white-space: nowrap;
+}
+

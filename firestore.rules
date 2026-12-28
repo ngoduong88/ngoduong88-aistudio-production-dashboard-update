@@ -1,0 +1,279 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        request.auth.token.email == 'duongnv2@fih-foxconn.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidChatSummary(data) {
+      return data.keys().hasAll([
+        'reportType',
+        'title',
+        'sourceName',
+        'bodyText',
+        'status',
+        'visibility',
+        'createdByUid',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'reportType',
+        'title',
+        'subtitle',
+        'sourceName',
+        'bodyText',
+        'pendingCount',
+        'resumedCount',
+        'ongoingIssueCount',
+        'status',
+        'visibility',
+        'createdByUid',
+        'createdAt'
+      ]) &&
+      data.reportType in ['line_down', 'mil', 'fa_result'] &&
+      data.title is string && data.title.size() > 0 && data.title.size() <= 300 &&
+      (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300)) &&
+      data.sourceName is string && data.sourceName.size() > 0 && data.sourceName.size() <= 120 &&
+      data.bodyText is string && data.bodyText.size() > 0 && data.bodyText.size() <= 20000 &&
+      (!('pendingCount' in data) || (data.pendingCount is int && data.pendingCount >= 0)) &&
+      (!('resumedCount' in data) || (data.resumedCount is int && data.resumedCount >= 0)) &&
+      (!('ongoingIssueCount' in data) || (data.ongoingIssueCount is int && data.ongoingIssueCount >= 0)) &&
+      data.status in ['critical', 'warning', 'resolved', 'info'] &&
+      data.visibility == 'factory_ops' &&
+      data.createdByUid is string &&
+      data.createdByUid.size() > 0 &&
+      data.createdByUid.size() <= 128 &&
+      data.createdByUid == request.auth.uid &&
+      data.createdAt == request.time;
+    }
+
+    function isOptionalNumber(val) {
+      return val == null || val is int || val is float;
+    }
+
+    function isValidYieldSnapshot(data) {
+      return data.keys().hasAll([
+        'model',
+        'project',
+        'phase',
+        'targetYield',
+        'status',
+        'visibility',
+        'allowedEmails',
+        'sources',
+        'syncedBy',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'model',
+        'project',
+        'phase',
+        'targetYield',
+        'color',
+        'status',
+        'visibility',
+        'allowedEmails',
+        'dailyYield',
+        'cosmeticYield',
+        'functionYield',
+        'yieldCUM',
+        'inputQty',
+        'plusUnits',
+        'minusUnits',
+        'wipUnits',
+        'topIssueText',
+        'sources',
+        'syncedBy',
+        'updatedAt'
+      ]) &&
+      data.model is string && data.model.size() > 0 && data.model.size() <= 60 &&
+      data.project is string && data.project.size() > 0 && data.project.size() <= 60 &&
+      data.phase in ['MP', 'Proto', 'EVT', 'DVT', 'PVT'] &&
+      (data.targetYield is int || data.targetYield is float) &&
+      (!('color' in data) || (data.color is string && data.color.size() <= 32)) &&
+      data.status in ['Optimal', 'Warning', 'Alert', 'Locked'] &&
+      data.visibility in ['sheet_viewers', 'factory_ops'] &&
+      data.allowedEmails is list && data.allowedEmails.size() <= 200 &&
+      (data.allowedEmails.size() == 0 || data.allowedEmails[0] is string) &&
+      (!('dailyYield' in data) || isOptionalNumber(data.dailyYield)) &&
+      (!('cosmeticYield' in data) || isOptionalNumber(data.cosmeticYield)) &&
+      (!('functionYield' in data) || isOptionalNumber(data.functionYield)) &&
+      (!('yieldCUM' in data) || isOptionalNumber(data.yieldCUM)) &&
+      (!('inputQty' in data) || data.inputQty == null || data.inputQty is int) &&
+      (!('plusUnits' in data) || data.plusUnits == null || data.plusUnits is int) &&
+      (!('minusUnits' in data) || data.minusUnits == null || data.minusUnits is int) &&
+      (!('wipUnits' in data) || data.wipUnits == null || data.wipUnits is int) &&
+      (!('topIssueText' in data) || (data.topIssueText is string && data.topIssueText.size() <= 2000)) &&
+      data.sources is list && data.sources.size() <= 30 &&
+      (data.sources.size() == 0 || data.sources[0] is map) &&
+      data.syncedBy is string && data.syncedBy.size() > 0 && data.syncedBy.size() <= 120 &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidYieldConfig(data) {
+      return data.keys().hasAll([
+        'version',
+        'accessMode',
+        'mappings',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'version',
+        'accessMode',
+        'p26SpreadsheetUrl',
+        'p27SpreadsheetUrl',
+        'mappings',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.version is int &&
+      data.accessMode in ['sheet_viewers', 'factory_ops'] &&
+      (!('p26SpreadsheetUrl' in data) || (data.p26SpreadsheetUrl is string && data.p26SpreadsheetUrl.size() <= 500)) &&
+      (!('p27SpreadsheetUrl' in data) || (data.p27SpreadsheetUrl is string && data.p27SpreadsheetUrl.size() <= 500)) &&
+      data.mappings is list && data.mappings.size() <= 60 &&
+      (data.mappings.size() == 0 || data.mappings[0] is map) &&
+      data.updatedByUid is string &&
+      data.updatedByUid.size() > 0 &&
+      data.updatedByUid.size() <= 128 &&
+      data.updatedByUid == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidAdminPrivate(data) {
+      return data.keys().hasAll([
+        'extraAllowedEmails',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'extraAllowedEmails',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.extraAllowedEmails is list && data.extraAllowedEmails.size() <= 100 &&
+      (data.extraAllowedEmails.size() == 0 || data.extraAllowedEmails[0] is string) &&
+      data.updatedByUid is string &&
+      data.updatedByUid.size() > 0 &&
+      data.updatedByUid.size() <= 128 &&
+      data.updatedByUid == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    match /chat_summaries/{summaryId} {
+      allow get: if isValidId(summaryId) && isEmailVerified() && (
+        isAdmin() ||
+        existing().visibility == 'factory_ops'
+      );
+      allow list: if isEmailVerified() && (
+        isAdmin() ||
+        existing().visibility == 'factory_ops'
+      );
+      allow create: if isValidId(summaryId) && isAdmin() && isValidChatSummary(incoming());
+      allow update: if false;
+      allow delete: if isValidId(summaryId) && isAdmin();
+    }
+
+    match /yield_snapshots/{modelId} {
+      allow get: if isValidId(modelId) && isEmailVerified() && (
+        isAdmin() ||
+        existing().visibility == 'factory_ops' ||
+        (existing().visibility == 'sheet_viewers' && request.auth.token.email.lower() in existing().allowedEmails)
+      );
+      allow list: if isEmailVerified() && (
+        isAdmin() ||
+        existing().visibility == 'factory_ops' ||
+        (existing().visibility == 'sheet_viewers' && request.auth.token.email.lower() in existing().allowedEmails)
+      );
+      allow create: if isValidId(modelId) && isAdmin() && isValidYieldSnapshot(incoming());
+      allow update: if isValidId(modelId) && isAdmin() && isValidYieldSnapshot(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'model',
+          'project',
+          'phase',
+          'targetYield',
+          'color',
+          'status',
+          'visibility',
+          'allowedEmails',
+          'dailyYield',
+          'cosmeticYield',
+          'functionYield',
+          'yieldCUM',
+          'inputQty',
+          'plusUnits',
+          'minusUnits',
+          'wipUnits',
+          'topIssueText',
+          'sources',
+          'syncedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(modelId) && isAdmin();
+    }
+
+    match /app_configs/{configId} {
+      allow get: if isValidId(configId) && configId == 'yield_config' && isEmailVerified();
+      allow list: if isAdmin();
+      allow create: if isValidId(configId) && configId == 'yield_config' && isAdmin() && isValidYieldConfig(incoming());
+      allow update: if isValidId(configId) && configId == 'yield_config' && isAdmin() && isValidYieldConfig(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'version',
+          'accessMode',
+          'p26SpreadsheetUrl',
+          'p27SpreadsheetUrl',
+          'mappings',
+          'updatedByUid',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /admin_private/{docId} {
+      allow get: if isValidId(docId) && isAdmin();
+      allow list: if false;
+      allow create: if isValidId(docId) && isAdmin() && isValidAdminPrivate(incoming());
+      allow update: if isValidId(docId) && isAdmin() && isValidAdminPrivate(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'extraAllowedEmails',
+          'updatedByUid',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isEmailVerified() && (request.auth.uid == adminId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}

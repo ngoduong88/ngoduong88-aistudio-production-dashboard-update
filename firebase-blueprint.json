@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "ChatSummaryReport": {
+      "title": "Chat Summary Report",
+      "description": "Automated Line Down, MIL, or FA Result summary pushed from Google Apps Script or Admin test trigger.",
+      "type": "object",
+      "properties": {
+        "reportType": {
+          "type": "string",
+          "enum": ["line_down", "mil", "fa_result"],
+          "description": "Category of the factory chat summary report."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Report headline."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional subtitle or generation timestamp summary."
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Source bot or Apps Script name."
+        },
+        "bodyText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Normalized or raw summary text lines."
+        },
+        "pendingCount": {
+          "type": "integer",
+          "description": "Count of pending line down incidents if applicable."
+        },
+        "resumedCount": {
+          "type": "integer",
+          "description": "Count of resumed line down incidents if applicable."
+        },
+        "ongoingIssueCount": {
+          "type": "integer",
+          "description": "Count of ongoing MIL issues if applicable."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["critical", "warning", "resolved", "info"],
+          "description": "Operational severity status."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["factory_ops"],
+          "description": "Access scope for verified factory operations viewers."
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of authenticated creator or apps_script service."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of ingestion."
+        }
+      },
+      "required": [
+        "reportType",
+        "title",
+        "sourceName",
+        "bodyText",
+        "status",
+        "visibility",
+        "createdByUid",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Optional admin allowlist entry keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["uid", "role"]
+    },
+    "YieldModelSnapshot": {
+      "title": "Yield Model Snapshot",
+      "description": "Latest synced multi-source Yield, Failure, WIP, SMT, and Packing snapshot per model pushed by Google Apps Script or Admin.",
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["MP", "Proto", "EVT", "DVT", "PVT"]
+        },
+        "targetYield": {
+          "type": "number"
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Optimal", "Warning", "Alert", "Locked"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["sheet_viewers", "factory_ops"]
+        },
+        "allowedEmails": {
+          "type": "array",
+          "description": "Normalized viewer emails synced from linked Google Spreadsheets (max 180)."
+        },
+        "dailyYield": {
+          "type": "number"
+        },
+        "cosmeticYield": {
+          "type": "number"
+        },
+        "functionYield": {
+          "type": "number"
+        },
+        "yieldCUM": {
+          "type": "number"
+        },
+        "inputQty": {
+          "type": "integer"
+        },
+        "plusUnits": {
+          "type": "integer"
+        },
+        "minusUnits": {
+          "type": "integer"
+        },
+        "wipUnits": {
+          "type": "integer"
+        },
+        "topIssueText": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "sources": {
+          "type": "array",
+          "description": "Per-source synced metric maps (FATP Yield, FATP WIP, SMT, Packing, Custom)."
+        },
+        "syncedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "model",
+        "project",
+        "phase",
+        "targetYield",
+        "status",
+        "visibility",
+        "allowedEmails",
+        "sources",
+        "syncedBy",
+        "updatedAt"
+      ]
+    },
+    "YieldConfigDocument": {
+      "title": "Yield Model Configuration",
+      "description": "Shared non-PII factory model, phase, and multi-source cell mapping configuration managed by Admin.",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer"
+        },
+        "accessMode": {
+          "type": "string",
+          "enum": ["sheet_viewers", "factory_ops"]
+        },
+        "p26SpreadsheetUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "p27SpreadsheetUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "mappings": {
+          "type": "array",
+          "description": "Configured models with phases and multi-source Excel cell mappings."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "version",
+        "accessMode",
+        "mappings",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "AdminPrivateSettings": {
+      "title": "Admin Private Settings",
+      "description": "Private admin email allowlist settings isolated from general viewers.",
+      "type": "object",
+      "properties": {
+        "extraAllowedEmails": {
+          "type": "array"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["extraAllowedEmails", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/chat_summaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/ChatSummaryReport" },
+      "description": "Real-time Line Down, MIL, and FA Result summaries pushed by Apps Script or Admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Bootstrapped administrator records."
+    },
+    "/yield_snapshots/{modelId}": {
+      "schema": { "$ref": "#/entities/YieldModelSnapshot" },
+      "description": "Live per-model multi-source production yield & WIP snapshots pushed by Apps Script."
+    },
+    "/app_configs/{configId}": {
+      "schema": { "$ref": "#/entities/YieldConfigDocument" },
+      "description": "Non-PII model, phase, and Excel source mapping configuration published by Admin."
+    },
+    "/admin_private/{docId}": {
+      "schema": { "$ref": "#/entities/AdminPrivateSettings" },
+      "description": "PII-isolated admin allowlists readable and writable strictly by Admin."
+    }
+  }
+}
